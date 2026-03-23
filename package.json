@@ -1,0 +1,48 @@
+{
+  "name": "liams-auto-track",
+  "version": "1.0.0",
+  "description": "Vehicle Buy & Sell Management System for Liam's Shop",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "nodemon backend/server.js",
+    "test": "jest --coverage",
+    "test:watch": "jest --watch",
+    "init-db": "node backend/scripts/initDb.js",
+    "lint": "eslint backend/",
+    "security-audit": "npm audit",
+    "build:docker": "docker build -t liams-auto-track .",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "backup-db": "node backend/scripts/backupDb.js"
+  },
+  "keywords": [
+    "vehicle",
+    "inventory",
+    "management",
+    "automotive",
+    "sqlite",
+    "express"
+  ],
+  "author": "Liam's Shop",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "sqlite3": "^5.1.6",
+    "helmet": "^7.1.0",
+    "express-rate-limit": "^7.1.5",
+    "compression": "^1.7.4",
+    "dotenv": "^16.3.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1",
+    "jest": "^29.7.0",
+    "supertest": "^6.3.3",
+    "eslint": "^8.56.0"
+  }
+}

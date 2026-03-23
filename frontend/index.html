@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liam's Auto Track - Vehicle Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="bg-animation"></div>
+    <div class="grid-overlay"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                LIAM'S AUTO TRACK
+                <span>VEHICLE MANAGEMENT SYSTEM</span>
+            </div>
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <div class="stat-value" id="totalInventory">0</div>
+                    <div class="stat-label">In Stock</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="totalSold">0</div>
+                    <div class="stat-label">Sold</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="totalProfit">$0</div>
+                    <div class="stat-label">Total Profit</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="inventoryValue">$0</div>
+                    <div class="stat-label">Inventory Value</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Tab Navigation -->
+        <div class="tab-nav">
+            <button class="tab-btn active" onclick="showTab('inventory')">📦 Inventory</button>
+            <button class="tab-btn" onclick="showTab('add-vehicle')">➕ Add Vehicle</button>
+            <button class="tab-btn" onclick="showTab('transactions')">📊 Transactions</button>
+            <button class="tab-btn" onclick="showTab('analytics')">📈 Analytics</button>
+        </div>
+
+        <!-- Inventory Tab -->
+        <div id="inventory" class="tab-content active">
+            <div class="controls-section">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search by make, model, or VIN..." onkeyup="searchVehicles()">
+                </div>
+                <select class="filter-select" id="statusFilter" onchange="filterVehicles()">
+                    <option value="all">All Status</option>
+                    <option value="available">Available</option>
+                    <option value="pending">Pending</option>
+                    <option value="sold">Sold</option>
+                </select>
+                <select class="filter-select" id="sortFilter" onchange="sortVehicles()">
+                    <option value="newest">Newest First</option>
+                    <option value="oldest">Oldest First</option>
+                    <option value="price-high">Price: High to Low</option>
+                    <option value="price-low">Price: Low to High</option>
+                </select>
+                <button class="btn btn-secondary" onclick="refreshData()">🔄 Refresh</button>
+            </div>
+
+            <div id="vehiclesList" class="vehicles-grid">
+                <div class="loading">Loading vehicles...</div>
+            </div>
+        </div>
+
+        <!-- Add Vehicle Tab -->
+        <div id="add-vehicle" class="tab-content">
+            <div class="form-section">
+                <h2 class="section-title">Add New Vehicle</h2>
+                <form id="vehicleForm" onsubmit="addVehicle(event)">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Make *</label>
+                            <input type="text" id="make" required placeholder="e.g., Toyota, Ford, BMW">
+                        </div>
+                        <div class="form-group">
+                            <label>Model *</label>
+                            <input type="text" id="model" required placeholder="e.g., Camry, Mustang, X5">
+                        </div>
+                        <div class="form-group">
+                            <label>Year *</label>
+                            <input type="number" id="year" required min="1900" max="2030" placeholder="2024">
+                        </div>
+                        <div class="form-group">
+                            <label>VIN</label>
+                            <input type="text" id="vin" placeholder="Vehicle Identification Number">
+                        </div>
+                        <div class="form-group">
+                            <label>Mileage</label>
+                            <input type="number" id="mileage" placeholder="e.g., 50000">
+                        </div>
+                        <div class="form-group">
+                            <label>Color</label>
+                            <input type="text" id="color" placeholder="e.g., Midnight Black">
+                        </div>
+                        <div class="form-group">
+                            <label>Condition</label>
+                            <select id="condition">
+                                <option value="excellent">Excellent</option>
+                                <option value="good" selected>Good</option>
+                                <option value="fair">Fair</option>
+                                <option value="poor">Poor</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Fuel Type</label>
+                            <select id="fuel_type">
+                                <option value="gasoline">Gasoline</option>
+                                <option value="diesel">Diesel</option>
+                                <option value="electric">Electric</option>
+                                <option value="hybrid">Hybrid</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Transmission</label>
+                            <select id="transmission">
+                                <option value="automatic">Automatic</option>
+                                <option value="manual">Manual</option>
+                                <option value="cvt">CVT</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Purchase Price *</label>
+                            <input type="number" id="purchase_price" required min="0" step="0.01" placeholder="0.00">
+                        </div>
+                        <div class="form-group">
+                            <label>Selling Price (Target)</label>
+                            <input type="number" id="selling_price" min="0" step="0.01" placeholder="0.00">
+                        </div>
+                        <div class="form-group">
+                            <label>Seller Name</label>
+                            <input type="text" id="seller_name" placeholder="Who sold you this vehicle?">
+                        </div>
+                        <div class="form-group full-width">
+                            <label>Notes</label>
+                            <textarea id="notes" rows="3" placeholder="Any additional information about the vehicle..."></textarea>
+                        </div>
+                    </div>
+                    <div class="btn-group">
+                        <button type="submit" class="btn btn-primary">Add to Inventory</button>
+                        <button type="reset" class="btn btn-secondary">Clear Form</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Transactions Tab -->
+        <div id="transactions" class="tab-content">
+            <div class="form-section">
+                <h2 class="section-title">Transaction History</h2>
+                <div class="table-container">
+                    <table class="transaction-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Vehicle</th>
+                                <th>Type</th>
+                                <th>Amount</th>
+                                <th>Party</th>
+                                <th>Profit/Loss</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transactionsTable">
+                            <tr><td colspan="6" class="loading">Loading transactions...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Analytics Tab -->
+        <div id="analytics" class="tab-content">
+            <div class="form-section">
+                <h2 class="section-title">Sales Analytics</h2>
+                <div class="analytics-grid">
+                    <div class="chart-container">
+                        <h3>Monthly Sales</h3>
+                        <div id="monthlySalesChart" class="chart-placeholder">
+                            <div class="bar-chart" id="salesBars"></div>
+                        </div>
+                    </div>
+                    <div class="stats-summary">
+                        <div class="summary-card">
+                            <h4>Total Revenue</h4>
+                            <div class="summary-value" id="totalRevenue">$0</div>
+                        </div>
+                        <div class="summary-card">
+                            <h4>Total Costs</h4>
+                            <div class="summary-value" id="totalCosts">$0</div>
+                        </div>
+                        <div class="summary-card">
+                            <h4>Avg Profit/Vehicle</h4>
+                            <div class="summary-value" id="avgProfit">$0</div>
+                        </div>
+                        <div class="summary-card">
+                            <h4>Sell-Through Rate</h4>
+                            <div class="summary-value" id="sellThroughRate">0%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sell Modal -->
+    <div id="sellModal" class="modal">
+        <div class="modal-content">
+            <h3 class="modal-title">Complete Sale</h3>
+            <form id="sellForm" onsubmit="completeSale(event)">
+                <input type="hidden" id="sellVehicleId">
+                <div class="form-group">
+                    <label>Final Selling Price *</label>
+                    <input type="number" id="finalSellPrice" required min="0" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label>Buyer Name *</label>
+                    <input type="text" id="buyerName" required>
+                </div>
+                <div class="form-group">
+                    <label>Sale Date</label>
+                    <input type="date" id="saleDate" required>
+                </div>
+                <div class="form-group">
+                    <label>Notes</label>
+                    <textarea id="saleNotes" rows="2"></textarea>
+                </div>
+                <div class="btn-group" style="justify-content: center;">
+                    <button type="submit" class="btn btn-success">Complete Sale</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Expense Modal -->
+    <div id="expenseModal" class="modal">
+        <div class="modal-content">
+            <h3 class="modal-title">Add Expense</h3>
+            <form id="expenseForm" onsubmit="addExpense(event)">
+                <input type="hidden" id="expenseVehicleId">
+                <div class="form-group">
+                    <label>Expense Type *</label>
+                    <select id="expenseType" required>
+                        <option value="repair">Repair</option>
+                        <option value="cleaning">Cleaning</option>
+                        <option value="parts">Parts</option>
+                        <option value="inspection">Inspection</option>
+                        <option value="marketing">Marketing</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Amount *</label>
+                    <input type="number" id="expenseAmount" required min="0" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="expenseDescription" rows="2"></textarea>
+                </div>
+                <div class="btn-group" style="justify-content: center;">
+                    <button type="submit" class="btn btn-primary">Add Expense</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeExpenseModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Vehicle Details Modal -->
+    <div id="detailsModal" class="modal">
+        <div class="modal-content" style="max-width: 700px;">
+            <h3 class="modal-title">Vehicle Details</h3>
+            <div id="vehicleDetails" class="details-content">
+                <!-- Populated by JS -->
+            </div>
+            <div class="btn-group" style="justify-content: center; margin-top: 20px;">
+                <button type="button" class="btn btn-secondary" onclick="closeDetailsModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

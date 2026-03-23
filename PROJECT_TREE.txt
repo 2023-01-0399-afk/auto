@@ -1,0 +1,25 @@
+
+LIAM'S AUTO TRACK - PROJECT STRUCTURE
+======================================
+
+liams_auto_track_fullstack/
+├── backend/
+│   ├── server.js
+│   ├── scripts/initDb.js
+│   └── tests/api.test.js
+├── database/schema.sql
+├── frontend/
+│   ├── index.html
+│   ├── css/style.css
+│   └── js/app.js
+├── package.json
+├── README.md
+├── API_DOCUMENTATION.md
+├── DEPLOYMENT_GUIDE.md
+├── Dockerfile
+├── docker-compose.yml
+├── nginx.conf
+├── .env.example
+├── .gitignore
+├── start.sh
+└── start.bat
